@@ -68,7 +68,8 @@
     "upload-images": "node scripts/upload-images-to-s3.js",
     "setup-aws-images": "cd aws/image-optimization && bash setup.sh",
     "deploy-lambda": "cd aws/image-optimization && bash deploy-lambda.sh",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "screenshots:case-study": "node scripts/capture-case-study.js"
   },
   "eslintConfig": {
     "extends": [

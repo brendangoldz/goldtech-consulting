@@ -48,8 +48,9 @@ export function mapSiteConfigToVariantContent(doc) {
         id: item.id ?? '',
         title: item.title ?? '',
         summary: item.summary ?? '',
+        websiteUrl: item.websiteUrl ?? '',
         isShared: true,
-        screenshots: (item.screenshots || []).map((s) => ({
+        screenshots: (item.screenshots || []).filter(Boolean).map((s) => ({
           src: s.src ?? '',
           alt: s.alt ?? '',
           websiteUrl: s.websiteUrl ?? ''

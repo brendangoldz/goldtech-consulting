@@ -29,6 +29,7 @@ export const SITE_CONFIGS_QUERY = `*[_type == "siteConfig"] {
     id,
     title,
     summary,
+    websiteUrl,
     screenshots[] { src, alt, websiteUrl }
   },
   footerDescription,
