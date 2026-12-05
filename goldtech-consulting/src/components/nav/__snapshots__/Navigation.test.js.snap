@@ -7,22 +7,56 @@ exports[`Navigation matches snapshot 1`] = `
   role="navigation"
 >
   <div
-    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 p-4"
+    class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8"
   >
     <div
-      class="flex justify-between items-center h-16"
+      class="flex min-h-[3.5rem] items-center justify-between gap-3"
     >
       <div
-        aria-label="GoldTech Consulting logo"
-        class="flex items-center "
-        role="img"
+        class="logo-dropdown-container relative"
       >
-        <img
-          alt="GoldTech Consulting"
-          class="w-auto"
-          loading="eager"
-          src="/goldtech-logo.svg"
-        />
+        <div
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-label="Switch between Consulting and Marketing. Currently viewing Consulting"
+          class="flex items-center gap-2 cursor-pointer"
+          role="button"
+          tabindex="0"
+        >
+          <div
+            aria-label="GoldTech Consulting logo"
+            class="flex items-center  relative"
+            role="img"
+            style="min-height: 6em;"
+          >
+            <img
+              alt="GoldTech Consulting"
+              class="w-auto"
+              fetchpriority="high"
+              loading="eager"
+              src="/goldtech-logo.svg"
+              style="height: 6em;"
+            />
+          </div>
+          <div
+            class="text-gold"
+          >
+            <svg
+              aria-hidden="true"
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M19 9l-7 7-7-7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+        </div>
       </div>
       <div
         class="hidden md:flex space-x-8"
@@ -31,7 +65,7 @@ exports[`Navigation matches snapshot 1`] = `
         <button
           aria-current="page"
           aria-label="Navigate to Home section"
-          class="relative font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:ring-offset-2 rounded px-2 py-1 text-gold"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-gold"
           role="menuitem"
         >
           Home
@@ -42,31 +76,38 @@ exports[`Navigation matches snapshot 1`] = `
         </button>
         <button
           aria-label="Navigate to About section"
-          class="relative font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
           role="menuitem"
         >
           About
         </button>
         <button
           aria-label="Navigate to Services section"
-          class="relative font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
           role="menuitem"
         >
           Services
         </button>
         <button
           aria-label="Navigate to Projects section"
-          class="relative font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
           role="menuitem"
         >
           Projects
         </button>
         <button
           aria-label="Navigate to Contact section"
-          class="relative font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
           role="menuitem"
         >
           Contact
+        </button>
+        <button
+          aria-label="Navigate to Blog"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
+          role="menuitem"
+        >
+          Blog
         </button>
       </div>
       <button
@@ -102,22 +143,56 @@ exports[`Navigation matches snapshot with mobile menu open 1`] = `
   role="navigation"
 >
   <div
-    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 p-4"
+    class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8"
   >
     <div
-      class="flex justify-between items-center h-16"
+      class="flex min-h-[3.5rem] items-center justify-between gap-3"
     >
       <div
-        aria-label="GoldTech Consulting logo"
-        class="flex items-center "
-        role="img"
+        class="logo-dropdown-container relative"
       >
-        <img
-          alt="GoldTech Consulting"
-          class="w-auto"
-          loading="eager"
-          src="/goldtech-logo.svg"
-        />
+        <div
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-label="Switch between Consulting and Marketing. Currently viewing Consulting"
+          class="flex items-center gap-2 cursor-pointer"
+          role="button"
+          tabindex="0"
+        >
+          <div
+            aria-label="GoldTech Consulting logo"
+            class="flex items-center  relative"
+            role="img"
+            style="min-height: 6em;"
+          >
+            <img
+              alt="GoldTech Consulting"
+              class="w-auto"
+              fetchpriority="high"
+              loading="eager"
+              src="/goldtech-logo.svg"
+              style="height: 6em;"
+            />
+          </div>
+          <div
+            class="text-gold"
+          >
+            <svg
+              aria-hidden="true"
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M19 9l-7 7-7-7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+        </div>
       </div>
       <div
         class="hidden md:flex space-x-8"
@@ -126,7 +201,7 @@ exports[`Navigation matches snapshot with mobile menu open 1`] = `
         <button
           aria-current="page"
           aria-label="Navigate to Home section"
-          class="relative font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:ring-offset-2 rounded px-2 py-1 text-gold"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-gold"
           role="menuitem"
         >
           Home
@@ -137,31 +212,38 @@ exports[`Navigation matches snapshot with mobile menu open 1`] = `
         </button>
         <button
           aria-label="Navigate to About section"
-          class="relative font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
           role="menuitem"
         >
           About
         </button>
         <button
           aria-label="Navigate to Services section"
-          class="relative font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
           role="menuitem"
         >
           Services
         </button>
         <button
           aria-label="Navigate to Projects section"
-          class="relative font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
           role="menuitem"
         >
           Projects
         </button>
         <button
           aria-label="Navigate to Contact section"
-          class="relative font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
           role="menuitem"
         >
           Contact
+        </button>
+        <button
+          aria-label="Navigate to Blog"
+          class="relative font-medium transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 focus:ring-offset-2 rounded px-2 py-1 text-navy hover:text-gold"
+          role="menuitem"
+        >
+          Blog
         </button>
       </div>
       <button
@@ -197,34 +279,40 @@ exports[`Navigation matches snapshot with mobile menu open 1`] = `
       >
         <button
           aria-current="page"
-          class="block w-full text-left px-3 py-2 rounded-lg font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 bg-gold/10 text-gold"
+          class="block w-full text-left px-3 py-2 rounded-lg font-normal transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 bg-gold/10 text-gold"
           role="menuitem"
         >
           Home
         </button>
         <button
-          class="block w-full text-left px-3 py-2 rounded-lg font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 text-navy hover:bg-gray-100"
+          class="block w-full text-left px-3 py-2 rounded-lg font-normal transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 text-navy hover:bg-gray-100"
           role="menuitem"
         >
           About
         </button>
         <button
-          class="block w-full text-left px-3 py-2 rounded-lg font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 text-navy hover:bg-gray-100"
+          class="block w-full text-left px-3 py-2 rounded-lg font-normal transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 text-navy hover:bg-gray-100"
           role="menuitem"
         >
           Services
         </button>
         <button
-          class="block w-full text-left px-3 py-2 rounded-lg font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 text-navy hover:bg-gray-100"
+          class="block w-full text-left px-3 py-2 rounded-lg font-normal transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 text-navy hover:bg-gray-100"
           role="menuitem"
         >
           Projects
         </button>
         <button
-          class="block w-full text-left px-3 py-2 rounded-lg font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold/40 text-navy hover:bg-gray-100"
+          class="block w-full text-left px-3 py-2 rounded-lg font-normal transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 text-navy hover:bg-gray-100"
           role="menuitem"
         >
           Contact
+        </button>
+        <button
+          class="block w-full text-left px-3 py-2 rounded-lg font-normal transition-colors duration-200 focus:outline-none focus:ring-gold/40 focus:ring-2 text-navy hover:bg-gray-100"
+          role="menuitem"
+        >
+          Blog
         </button>
       </div>
     </div>

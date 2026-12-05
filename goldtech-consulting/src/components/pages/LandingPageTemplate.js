@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
 import SectionHeader from '../shared/SectionHeader';
-import Button from '../shared/Button';
+import { ButtonLink } from '../shared/Button';
 
 const LandingPageTemplate = ({ variant = 'consulting', page }) => {
   const isMarketing = variant === 'marketing';
@@ -57,11 +56,9 @@ const LandingPageTemplate = ({ variant = 'consulting', page }) => {
           {page.cta?.subtext && (
             <p className="text-gray-600 mb-6">{page.cta.subtext}</p>
           )}
-          <Link to={ctaHref} aria-label={page.cta?.text || 'Contact GoldTech'}>
-            <Button variant={isMarketing ? 'secondary' : 'primary'}>
-              {page.cta?.text || 'Start your project'}
-            </Button>
-          </Link>
+          <ButtonLink to={ctaHref} aria-label={page.cta?.text || 'Contact GoldTech'} variant={isMarketing ? 'secondary' : 'primary'}>
+            {page.cta?.text || 'Start your project'}
+          </ButtonLink>
         </div>
       </section>
     </div>

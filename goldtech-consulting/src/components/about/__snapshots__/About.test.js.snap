@@ -20,7 +20,7 @@ exports[`AboutSection matches snapshot 1`] = `
       <h2
         data-testid="title"
       >
-        About GoldTech
+        About GoldTech Consulting
       </h2>
       <p
         data-testid="subtitle"
@@ -160,17 +160,21 @@ exports[`AboutSection matches snapshot 1`] = `
         </div>
       </div>
       <div
-        class="bg-lightGray/70 rounded-2xl p-6 h-18 flex items-center justify-center border border-gray-200 overflow-hidden"
+        class="flex justify-center md:justify-end"
         initial="initial"
         variants="[object Object]"
         viewport="[object Object]"
         whileinview="animate"
       >
-        <img
-          alt="Brendan at his desk working on software development"
-          class="w-full h-full object-cover rounded-xl"
-          src="/at_desk_smirk.JPG"
-        />
+        <div
+          class="bg-lightGray/70 border-gray-200 rounded-2xl border p-2 flex w-full max-w-[20rem] sm:max-w-sm md:max-w-md xl:max-w-[33rem] aspect-square items-center justify-center overflow-hidden"
+        >
+          <img
+            alt="Brendan at his desk working on software development"
+            class="h-full w-full rounded-xl object-cover object-center"
+            src="/at_desk_smirk.JPG"
+          />
+        </div>
       </div>
     </div>
   </div>

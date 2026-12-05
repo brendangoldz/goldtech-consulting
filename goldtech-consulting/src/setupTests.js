@@ -5,6 +5,10 @@ jest.mock('@sanity/client', () => ({
   })
 }));
 
+// Analytics has no effect on local rendering and exposes package subpath exports.
+jest.mock('@vercel/analytics/react', () => ({ Analytics: () => null }), { virtual: true });
+jest.mock('@vercel/speed-insights/react', () => ({ SpeedInsights: () => null }), { virtual: true });
+
 // Mock Framer Motion before any other imports
 jest.mock('framer-motion', () => {
   const React = require('react');
@@ -17,7 +21,8 @@ jest.mock('framer-motion', () => {
         exit, 
         transition, 
         variants, 
-        whileHover, 
+        whileHover,
+        whileTap,
         whileInView, 
         viewport, 
         layoutId,
@@ -42,6 +47,9 @@ jest.mock('framer-motion', () => {
       img: createMotionComponent('img'),
       a: createMotionComponent('a'),
       header: createMotionComponent('header'),
+      aside: createMotionComponent('aside'),
+      article: createMotionComponent('article'),
+      ul: createMotionComponent('ul'),
       form: createMotionComponent('form'),
       fieldset: createMotionComponent('fieldset'),
       input: createMotionComponent('input'),
@@ -53,6 +61,8 @@ jest.mock('framer-motion', () => {
       stop: jest.fn(),
       set: jest.fn(),
     }),
+    useScroll: () => ({ scrollY: { get: () => 0 } }),
+    useTransform: () => 0,
     useInView: () => false,
     useReducedMotion: () => false,
   };
@@ -63,6 +73,10 @@ jest.mock('framer-motion', () => {
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
+import { TextDecoder, TextEncoder } from 'util';
+
+if (!global.TextEncoder) global.TextEncoder = TextEncoder;
+if (!global.TextDecoder) global.TextDecoder = TextDecoder;
 
 // Extend Jest matchers for accessibility testing
 import { toHaveNoViolations } from 'jest-axe';

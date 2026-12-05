@@ -11,14 +11,17 @@ const ContentProvider = ({ children }) => {
   const [state, setState] = useState({ content: null, contentReady: false });
 
   useEffect(() => {
+    let active = true;
     import('../sanity/loaders')
       .then((m) => m.loadContent())
+      .catch(async () => (await import('../config/content')).contentConfig)
       .then((content) => {
-        setState({ content, contentReady: true });
+        if (active) setState({ content, contentReady: true });
       })
       .catch(() => {
-        setState((prev) => ({ ...prev, contentReady: true }));
+        if (active) setState((prev) => ({ ...prev, contentReady: true }));
       });
+    return () => { active = false; };
   }, []);
 
   return (

@@ -28,9 +28,10 @@ const Seo = ({
   path = '/',
   type = 'website',
   image,
-  schema
+  schema,
+  noIndex = false
 }) => {
-  const siteUrl = process.env.REACT_APP_SITE_URL || 'https://goldtech-consulting.com';
+  const siteUrl = (process.env.REACT_APP_SITE_URL || 'https://www.goldtech-consulting.com').replace(/\/+$/, '');
   const fullUrl = `${siteUrl}${path}`;
   const defaultImage = `${siteUrl}/goldtech-logo.svg`;
   const ogImage = image || defaultImage;
@@ -43,8 +44,6 @@ const Seo = ({
   // Ensure description is between 150-160 characters (SEO best practice)
   const metaDescription = description.length > 160
     ? `${description.substring(0, 157)}...`
-    : description.length < 120
-    ? `${description} - GoldTech Consulting delivers modern software development and strategic marketing solutions.`
     : description;
 
   return (
@@ -53,7 +52,7 @@ const Seo = ({
       <title>{pageTitle}</title>
       <meta name="title" content={pageTitle} />
       <meta name="description" content={metaDescription} />
-      <link rel="canonical" href={fullUrl} />
+      {!noIndex && <link rel="canonical" href={fullUrl} />}
       
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
@@ -74,8 +73,8 @@ const Seo = ({
       <meta name="twitter:creator" content="@goldtechconsult" />
       
       {/* Additional Meta Tags */}
-      <meta name="robots" content="index, follow" />
-      <meta name="googlebot" content="index, follow" />
+      <meta name="robots" content={noIndex ? 'noindex, follow' : 'index, follow'} />
+      <meta name="googlebot" content={noIndex ? 'noindex, follow' : 'index, follow'} />
       <meta name="language" content="English" />
       <meta name="author" content="GoldTech Consulting" />
       
@@ -95,6 +94,7 @@ Seo.propTypes = {
   path: PropTypes.string,
   type: PropTypes.string,
   image: PropTypes.string,
+  noIndex: PropTypes.bool,
   schema: PropTypes.object
 };
 

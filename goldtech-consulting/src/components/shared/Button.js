@@ -1,10 +1,47 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
+
+function getButtonClasses(variant, size, className) {
+  const baseClasses = 'inline-flex items-center justify-center font-normal rounded-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+
+  const variantClasses = {
+    primary: 'bg-gradient-to-r from-gold to-goldLight text-navy shadow-gold hover:shadow-gold-lg focus:ring-gold/40',
+    secondary: 'bg-navy text-white hover:bg-navy/90 focus:ring-navy/40',
+    outline: 'border-2 border-navy text-navy hover:bg-navy hover:text-white focus:ring-navy/40',
+    ghost: 'text-navy hover:bg-navy/10 focus:ring-navy/40',
+    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500/40'
+  };
+
+  const sizeClasses = {
+    small: 'px-4 py-2 text-sm',
+    medium: 'px-6 py-3 text-base',
+    large: 'px-8 py-4 text-lg'
+  };
+
+  return [
+    baseClasses,
+    variantClasses[variant],
+    sizeClasses[size],
+    className
+  ].filter(Boolean).join(' ');
+}
+
+export function ButtonLink({ variant = 'primary', size = 'medium', className = '', ...props }) {
+  return <Link className={getButtonClasses(variant, size, className)} {...props} />;
+}
+
+ButtonLink.propTypes = {
+  to: PropTypes.oneOfType([PropTypes.string, PropTypes.object]).isRequired,
+  variant: PropTypes.oneOf(['primary', 'secondary', 'outline', 'ghost', 'danger']),
+  size: PropTypes.oneOf(['small', 'medium', 'large']),
+  className: PropTypes.string
+};
 
 /**
  * Button - Reusable button component with accessibility features
- * 
+ *
  * Features:
  * - Multiple variants and sizes
  * - Loading states
@@ -12,7 +49,7 @@ import PropTypes from 'prop-types';
  * - Hover animations
  * - Focus management
  * - Icon support
- * 
+ *
  * @component
  * @param {Object} props - Component props
  * @param {React.ReactNode} props.children - Button content
@@ -44,28 +81,7 @@ const Button = ({
   rightIcon,
   ...props
 }) => {
-  const baseClasses = 'inline-flex items-center justify-center font-normal rounded-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
-  
-  const variantClasses = {
-    primary: 'bg-gradient-to-r from-gold to-goldLight text-navy shadow-gold hover:shadow-gold-lg focus:ring-gold/40',
-    secondary: 'bg-navy text-white hover:bg-navy/90 focus:ring-navy/40',
-    outline: 'border-2 border-navy text-navy hover:bg-navy hover:text-white focus:ring-navy/40',
-    ghost: 'text-navy hover:bg-navy/10 focus:ring-navy/40',
-    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500/40'
-  };
-  
-  const sizeClasses = {
-    small: 'px-4 py-2 text-sm',
-    medium: 'px-6 py-3 text-base',
-    large: 'px-8 py-4 text-lg'
-  };
-
-  const buttonClasses = [
-    baseClasses,
-    variantClasses[variant],
-    sizeClasses[size],
-    className
-  ].filter(Boolean).join(' ');
+  const buttonClasses = getButtonClasses(variant, size, className);
 
   const handleClick = (event) => {
     if (disabled || loading) {
@@ -75,19 +91,11 @@ const Button = ({
     onClick?.(event);
   };
 
-  const handleKeyDown = (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      handleClick(event);
-    }
-  };
-
   return (
     <motion.button
       type={type}
       className={buttonClasses}
       onClick={handleClick}
-      onKeyDown={handleKeyDown}
       disabled={disabled || loading}
       aria-label={ariaLabel}
       aria-describedby={ariaDescribedBy}
@@ -109,23 +117,23 @@ const Button = ({
           </svg>
         </motion.div>
       )}
-      
+
       {!loading && leftIcon && (
         <span className="mr-2" aria-hidden="true">
           {leftIcon}
         </span>
       )}
-      
+
       <span className={loading ? 'sr-only' : ''}>
         {children}
       </span>
-      
+
       {!loading && rightIcon && (
         <span className="ml-2" aria-hidden="true">
           {rightIcon}
         </span>
       )}
-      
+
       {loading && (
         <span className="sr-only">Loading...</span>
       )}

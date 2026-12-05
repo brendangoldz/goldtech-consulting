@@ -1,13 +1,11 @@
-import React, { useState, useCallback } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   FaEnvelope,
   FaMapMarkerAlt,
   FaLinkedin,
   FaFacebookF,
-  FaGithub,
-  FaCheckCircle,
-  FaExclamationCircle
+  FaGithub
 } from 'react-icons/fa';
 import PropTypes from 'prop-types';
 
@@ -16,23 +14,7 @@ import { useContent } from '../../contexts/ContentContext';
 import { getSectionBg } from '../../config/theme';
 import { fadeInUp } from '../../utils/animations';
 
-/**
- * ContactSection - Contact form with validation and accessibility
- * 
- * Features:
- * - Form validation with real-time feedback
- * - Accessibility support with ARIA attributes
- * - Loading states and error handling
- * - Success/error messaging
- * - Social media links from content config
- * - Variant-based contact information
- * - Responsive design
- * 
- * @component
- * @param {Object} props - Component props
- * @param {string} props.variant - Content variant: 'consulting' or 'marketing'
- * @returns {JSX.Element} Rendered contact section
- */
+/** Contact options shared by the consulting and marketing pages. */
 const ContactSection = ({ variant = 'consulting' }) => {
   const contact = useContent(variant).contact;
   const isMarketing = variant === 'marketing';
@@ -46,123 +28,11 @@ const ContactSection = ({ variant = 'consulting' }) => {
     ? 'hover:text-marketing-primary'
     : 'hover:text-gold';
   const panelClasses = 'rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8';
-  const baseInputClasses = `w-full rounded-lg border p-3 transition-colors focus:outline-none focus:ring-2 ${focusRingClasses}`;
-  const getInputClasses = error =>
-    `${baseInputClasses} ${error ? 'border-red-500' : 'border-gray-300'}`;
   const socialLinkClasses = `rounded-lg border p-2 transition-colors focus:outline-none focus:ring-2 ${hoverPanelClasses} ${focusRingClasses}`;
   const socialIconClasses = `text-navy transition-colors ${hoverAccentClasses}`;
   
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-  const [errors, setErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error', null
-
-  /**
-   * Validate email format
-   * 
-   * @param {string} email - Email to validate
-   * @returns {boolean} Whether email is valid
-   */
-  const isValidEmail = (email) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
-  /**
-   * Validate form data
-   * 
-   * @param {Object} data - Form data to validate
-   * @returns {Object} Validation errors
-   */
-  const validateForm = useCallback((data) => {
-    const newErrors = {};
-
-    if (!data.name.trim()) {
-      newErrors.name = 'Name is required';
-    } else if (data.name.trim().length < 2) {
-      newErrors.name = 'Name must be at least 2 characters';
-    }
-
-    if (!data.email.trim()) {
-      newErrors.email = 'Email is required';
-    } else if (!isValidEmail(data.email)) {
-      newErrors.email = 'Please enter a valid email address';
-    }
-
-    if (!data.subject.trim()) {
-      newErrors.subject = 'Subject is required';
-    } else if (data.subject.trim().length < 5) {
-      newErrors.subject = 'Subject must be at least 5 characters';
-    }
-
-    if (!data.message.trim()) {
-      newErrors.message = 'Message is required';
-    } else if (data.message.trim().length < 10) {
-      newErrors.message = 'Message must be at least 10 characters';
-    }
-
-    return newErrors;
-  }, []);
-
-  /**
-   * Handle input change
-   * 
-   * @param {Event} event - Input change event
-   */
-  const handleInputChange = useCallback((event) => {
-    const { name, value } = event.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-
-    // Clear error when user starts typing
-    if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }));
-    }
-  }, [errors]);
-
-  /**
-   * Handle form submission
-   * 
-   * @param {Event} event - Form submit event
-   */
-  const handleSubmit = useCallback(async (event) => {
-    event.preventDefault();
-    
-    const validationErrors = validateForm(formData);
-    setErrors(validationErrors);
-
-    if (Object.keys(validationErrors).length > 0) {
-      return;
-    }
-
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    try {
-      // Simulate API call - replace with actual implementation
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      // Here you would typically call your API endpoint
-      // const response = await ContactService.submitContactForm(formData);
-      
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch (error) {
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-    }
-  }, [formData, validateForm]);
+  const email = typeof contact.email === 'string' ? contact.email.trim() : '';
+  const emailLink = /^[^\s@?&#:]+@[^\s@?&#:]+\.[^\s@?&#:]+$/.test(email) ? `mailto:${email}` : '';
 
   return (
     <section 
@@ -174,193 +44,59 @@ const ContactSection = ({ variant = 'consulting' }) => {
         <SectionHeader
           eyebrow="Let's talk"
           title="Start Your Project"
+          titleId="contact-heading"
           subtitle="Tell us a bit about your goals. We'll follow up with a short discovery call and a clear plan."
           variant={variant}
         />
 
         <div className="grid md:grid-cols-5 gap-8">
-          {/* Contact Form */}
-          <motion.form
+          <motion.div
             className={`md:col-span-3 ${panelClasses}`}
             variants={fadeInUp}
             initial="initial"
             whileInView="animate"
             viewport={{ once: true, amount: 0.2 }}
-            onSubmit={handleSubmit}
-            noValidate
-            aria-labelledby="contact-heading"
           >
-            <fieldset disabled={isSubmitting}>
-              <legend className="sr-only">Contact form</legend>
-              
-              <div className="grid sm:grid-cols-2 gap-4">
-                {/* Name Field */}
-                <div className="form-group">
-                  <label htmlFor="contact-name" className="block text-sm font-normal text-gray-700 mb-1">
-                    Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    className={getInputClasses(errors.name)}
-                    aria-invalid={errors.name ? 'true' : 'false'}
-                    aria-describedby={errors.name ? 'name-error' : undefined}
-                    required
-                  />
-                  {errors.name && (
-                    <div 
-                      id="name-error" 
-                      className="mt-1 text-sm text-red-600 flex items-center"
-                      role="alert"
-                      aria-live="polite"
-                    >
-                      <FaExclamationCircle className="mr-1" aria-hidden="true" />
-                      {errors.name}
-                    </div>
-                  )}
-                </div>
-
-                {/* Email Field */}
-                <div className="form-group">
-                  <label htmlFor="contact-email" className="block text-sm font-normal text-gray-700 mb-1">
-                    Email *
-                  </label>
-                  <input
-                    type="email"
-                    id="contact-email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    className={getInputClasses(errors.email)}
-                    aria-invalid={errors.email ? 'true' : 'false'}
-                    aria-describedby={errors.email ? 'email-error' : undefined}
-                    required
-                  />
-                  {errors.email && (
-                    <div 
-                      id="email-error" 
-                      className="mt-1 text-sm text-red-600 flex items-center"
-                      role="alert"
-                      aria-live="polite"
-                    >
-                      <FaExclamationCircle className="mr-1" aria-hidden="true" />
-                      {errors.email}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Subject Field */}
-              <div className="form-group mt-4">
-                <label htmlFor="contact-subject" className="block text-sm font-normal text-gray-700 mb-1">
-                  Subject *
-                </label>
-                <input
-                  type="text"
-                  id="contact-subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                  className={getInputClasses(errors.subject)}
-                  aria-invalid={errors.subject ? 'true' : 'false'}
-                  aria-describedby={errors.subject ? 'subject-error' : undefined}
-                  required
-                />
-                {errors.subject && (
-                  <div 
-                    id="subject-error" 
-                    className="mt-1 text-sm text-red-600 flex items-center"
-                    role="alert"
-                    aria-live="polite"
-                  >
-                    <FaExclamationCircle className="mr-1" aria-hidden="true" />
-                    {errors.subject}
-                  </div>
-                )}
-              </div>
-
-              {/* Message Field */}
-              <div className="form-group mt-4">
-                <label htmlFor="contact-message" className="block text-sm font-normal text-gray-700 mb-1">
-                  Message *
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  rows="6"
-                  className={`${getInputClasses(errors.message)} resize-vertical`}
-                  aria-invalid={errors.message ? 'true' : 'false'}
-                  aria-describedby={errors.message ? 'message-error' : undefined}
-                  required
-                />
-                {errors.message && (
-                  <div 
-                    id="message-error" 
-                    className="mt-1 text-sm text-red-600 flex items-center"
-                    role="alert"
-                    aria-live="polite"
-                  >
-                    <FaExclamationCircle className="mr-1" aria-hidden="true" />
-                    {errors.message}
-                  </div>
-                )}
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className={`mt-6 bg-gradient-to-r ${isMarketing ? 'from-marketing-primary to-marketing-accent text-white' : 'from-gold to-goldLight text-navy'} px-6 py-3 rounded-xl font-medium ${isMarketing ? 'shadow-lg hover:shadow-xl' : 'shadow-gold hover:shadow-gold-lg'} transition-all duration-300 focus:outline-none ${focusRingClasses} focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed`}
-                aria-describedby="submit-status"
-              >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
-              </button>
-
-              {/* Status Messages */}
-              <div id="submit-status" className="mt-4" role="status" aria-live="polite">
-                {submitStatus === 'success' && (
-                  <div className="text-green-600 flex items-center">
-                    <FaCheckCircle className="mr-2" aria-hidden="true" />
-                    Message sent successfully! We'll get back to you soon.
-                  </div>
-                )}
-                {submitStatus === 'error' && (
-                  <div className="text-red-600 flex items-center">
-                    <FaExclamationCircle className="mr-2" aria-hidden="true" />
-                    Failed to send message. Please try again or contact us directly.
-                  </div>
-                )}
-              </div>
-            </fieldset>
-          </motion.form>
+            <h3 className="text-xl font-medium text-navy mb-3">Tell us about your project</h3>
+            {emailLink ? (
+              <>
+                <p className="text-gray-700 mb-4">
+                  Email us with a short description of what you’re looking for. This opens your email app so you can review and send the message yourself.
+                </p>
+                <a
+                  href={emailLink}
+                  className={`inline-flex items-center gap-2 rounded-xl px-6 py-3 font-medium text-navy border border-gray-200 focus:outline-none focus:ring-2 ${focusRingClasses} ${hoverPanelClasses}`}
+                >
+                  <FaEnvelope aria-hidden="true" />
+                  Email us
+                </a>
+              </>
+            ) : (
+              <p className="text-gray-700">An email address is not available here right now. Please use the contact links when listed.</p>
+            )}
+          </motion.div>
 
           {/* Contact Information */}
-          <motion.aside
+          <motion.div
             className={`md:col-span-2 ${panelClasses}`}
             variants={fadeInUp}
             initial="initial"
             whileInView="animate"
             viewport={{ once: true, amount: 0.2 }}
-            aria-labelledby="contact-info-heading"
           >
-            <h3 id="contact-info-heading" className="font-normal text-navy mb-4">
+            <h3 className="font-normal text-navy mb-4">
               Contact Info
             </h3>
             <ul className="space-y-3 text-gray-700">
-              <li className="flex items-start">
+              {emailLink && <li className="flex items-start">
                 <FaEnvelope className={`${isMarketing ? 'text-marketing-primary' : 'text-gold'} mr-3 flex-shrink-0`} aria-hidden="true" />
                 <a 
-                  href={`mailto:${contact.email}`}
+                  href={emailLink}
                   className={`${hoverAccentClasses} break-all rounded transition-colors focus:outline-none focus:ring-2 ${focusRingClasses} text-sm`}
                 >
-                  {contact.email}
+                  {email}
                 </a>
-              </li>
+              </li>}
               <li className="flex items-start">
                 <FaMapMarkerAlt className={`${isMarketing ? 'text-marketing-primary' : 'text-gold'} mr-3 flex-shrink-0 `} aria-hidden="true" />
                 <p className="text-sm">{contact.location}</p>
@@ -423,7 +159,7 @@ const ContactSection = ({ variant = 'consulting' }) => {
                 )}
               </div>
             </div>
-          </motion.aside>
+          </motion.div>
         </div>
       </div>
     </section>
