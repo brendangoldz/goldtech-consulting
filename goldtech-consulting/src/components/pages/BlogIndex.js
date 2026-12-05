@@ -9,10 +9,12 @@ const BlogIndex = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     loadBlogPosts()
-      .then(setPosts)
-      .catch(() => setPosts([]))
-      .finally(() => setLoading(false));
+      .then((items) => { if (active) setPosts(items); })
+      .catch(() => { if (active) setPosts([]); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   return (
@@ -40,6 +42,8 @@ const BlogIndex = () => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-2">
           {loading ? (
             <p className="text-gray-600 col-span-2">Loading…</p>
+          ) : !posts.length ? (
+            <p className="text-gray-600 col-span-2">No articles are available right now.</p>
           ) : (
             posts.map((post) => (
               <Link

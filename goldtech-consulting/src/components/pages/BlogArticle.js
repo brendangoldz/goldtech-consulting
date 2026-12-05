@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { PortableText } from '@portabletext/react';
 import Seo from '../shared/Seo';
 import PageLayout from './PageLayout';
 import NotFoundPage from './NotFoundPage';
-import Button from '../shared/Button';
+import { ButtonLink } from '../shared/Button';
 import { getBlogPostBySlug } from '../../sanity/loaders';
 
 const portableTextComponents = {
@@ -33,23 +33,21 @@ const portableTextComponents = {
 
 const BlogArticle = () => {
   const { slug } = useParams();
-  const [post, setPost] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [result, setResult] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     getBlogPostBySlug(slug)
-      .then((p) => {
-        if (!cancelled) setPost(p);
+      .then((post) => {
+        if (!cancelled) setResult({ slug, post });
       })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
+      .catch(() => {
+        if (!cancelled) setResult({ slug, post: null });
       });
     return () => { cancelled = true; };
   }, [slug]);
 
-  if (loading) {
+  if (result?.slug !== slug) {
     return (
       <div className="min-h-screen flex items-center justify-center" aria-busy="true">
         <p className="text-gray-600">Loading…</p>
@@ -57,6 +55,7 @@ const BlogArticle = () => {
     );
   }
 
+  const { post } = result;
   if (!post) {
     return <NotFoundPage variant="consulting" />;
   }
@@ -120,15 +119,11 @@ const BlogArticle = () => {
           <section className="mt-12 p-6 rounded-2xl border border-gray-100 bg-white shadow-sm">
             <p className="text-gray-700 mb-4">{post.cta?.text}</p>
             <div className="flex flex-wrap gap-4">
-              <Link to={post.cta?.href ?? '/consulting#contact'}>
-                <Button variant={variant === 'marketing' ? 'secondary' : 'primary'}>
-                  See how we help
-                </Button>
-              </Link>
+              <ButtonLink to={post.cta?.href ?? '/consulting#contact'} variant={variant === 'marketing' ? 'secondary' : 'primary'}>
+                See how we help
+              </ButtonLink>
               {post.cta?.secondaryHref && (
-                <Link to={post.cta.secondaryHref}>
-                  <Button variant="outline">{post.cta.secondaryText || 'Contact'}</Button>
-                </Link>
+                <ButtonLink to={post.cta.secondaryHref} variant="outline">{post.cta.secondaryText || 'Contact'}</ButtonLink>
               )}
             </div>
           </section>

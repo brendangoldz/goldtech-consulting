@@ -18,18 +18,23 @@ exports[`Footer matches snapshot 1`] = `
         >
           <div
             class="filter brightness-0 invert"
-            data-size="default"
+            data-size="large"
             data-testid="logo"
           >
             GoldTech Consulting
           </div>
         </div>
+        <p
+          class="text-sm leading-relaxed max-w-sm mx-auto md:mx-0"
+        >
+          Your trusted partner for modern software, integrations, and QA automation.
+        </p>
       </div>
       <div
         class="text-center md:text-left"
       >
         <h5
-          class="text-white font-semibold mb-4"
+          class="text-white font-normal mb-4"
         >
           Quick Links
         </h5>
@@ -74,12 +79,12 @@ exports[`Footer matches snapshot 1`] = `
         class="text-center md:text-left"
       >
         <h5
-          class="text-white font-semibold mb-4"
+          class="text-white font-normal mb-4"
         >
           Connect
         </h5>
         <div
-          class="flex justify-center md:justify-center space-x-4"
+          class="flex justify-center space-x-4 md:justify-start"
         >
           <a
             aria-label="Connect on LinkedIn"
@@ -100,6 +105,28 @@ exports[`Footer matches snapshot 1`] = `
             >
               <path
                 d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"
+              />
+            </svg>
+          </a>
+          <a
+            aria-label="Connect on Facebook"
+            class="p-2 rounded-lg border border-gray-600 hover:border-gold hover:bg-gold/10 transition-all duration-300"
+            href="https://www.facebook.com/profile.php?id=61587235855071"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <svg
+              class="text-gray-300 hover:text-gold transition-colors"
+              fill="currentColor"
+              height="1em"
+              stroke="currentColor"
+              stroke-width="0"
+              viewBox="0 0 320 512"
+              width="1em"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"
               />
             </svg>
           </a>
@@ -149,8 +176,9 @@ exports[`Footer matches snapshot 1`] = `
       class="text-center text-gray-500 text-sm mt-8 pt-8 border-t border-gray-700"
     >
       © 
-      2025
-       GoldTech Consulting LLC
+      2026
+       
+      GoldTech Consulting LLC
     </div>
   </div>
 </footer>

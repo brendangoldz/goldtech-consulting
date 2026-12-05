@@ -73,13 +73,14 @@ const useVantaDots = (options) => {
       return (
         window.innerWidth <= 768 ||
         (typeof window.matchMedia !== 'undefined' &&
-          window.matchMedia('(max-width: 768px)').matches)
+          window.matchMedia('(max-width: 768px)')?.matches)
       );
     };
     if (
       getVantaDisabledFlag() ||
       hasVantaFailedRef.current ||
-      isMobileViewport()
+      isMobileViewport() ||
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
     ) {
       setIsVantaEnabled(false);
       return () => {};

@@ -177,6 +177,7 @@ export const siteConfig = defineType({
             defineField({ name: 'id', type: 'string', title: 'ID' }),
             defineField({ name: 'title', type: 'string', title: 'Title' }),
             defineField({ name: 'summary', type: 'text', title: 'Summary', rows: 3 }),
+            defineField({ name: 'websiteUrl', type: 'url', title: 'Project website URL' }),
             defineField({
               name: 'screenshots',
               type: 'array',

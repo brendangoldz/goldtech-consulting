@@ -28,34 +28,33 @@ const NotFoundPage = lazy(() => import('./components/pages/NotFoundPage'));
  */
 const ServicePageRoute = ({ variant }) => {
   const { slug } = useParams();
-  const [page, setPage] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [result, setResult] = useState(null);
+  const key = `${variant}/${slug}`;
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     import('./sanity/loaders')
       .then((m) => m.loadServicePageBySlug(variant, slug))
-      .then((p) => {
-        if (!cancelled) setPage(p);
+      .then((page) => {
+        if (!cancelled) setResult({ key, page });
       })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
+      .catch(() => {
+        if (!cancelled) setResult({ key, page: null });
       });
     return () => { cancelled = true; };
-  }, [variant, slug]);
+  }, [key, variant, slug]);
 
-  if (loading) {
+  if (result?.key !== key) {
     return (
       <div className="min-h-screen flex items-center justify-center" aria-busy="true">
         <p className="text-gray-600">Loading…</p>
       </div>
     );
   }
-  if (!page) {
+  if (!result.page) {
     return <NotFoundPage variant={variant} />;
   }
-  return <SeoLandingPage variant={variant} page={page} />;
+  return <SeoLandingPage variant={variant} page={result.page} />;
 };
 
 ServicePageRoute.propTypes = {

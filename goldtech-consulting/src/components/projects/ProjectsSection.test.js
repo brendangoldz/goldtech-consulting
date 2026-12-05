@@ -1,17 +1,37 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render as rtlRender, screen, fireEvent } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import ProjectsSection from './ProjectsSection';
+import { ContentContextProvider } from '../../contexts/ContentContext';
+
+const fixture = {
+  projects: {
+    eyebrow: 'Proof', title: 'Case Studies', subtitle: 'A peek at how we turn requirements into results.',
+    items: [{
+      id: 'project-fixture',
+      title: 'Example portfolio',
+      summary: 'A client portfolio showing sample projects.',
+      websiteUrl: 'https://goldtech-consulting.com/',
+      screenshots: [{ src: '/one.png', alt: 'One' }, { src: '/two.png', alt: 'Two' }]
+    }]
+  }
+};
+
+const render = (ui) => rtlRender(ui, {
+  wrapper: ({ children }) => <ContentContextProvider value={{ content: { consulting: fixture }, contentReady: true }}>
+    {children}
+  </ContentContextProvider>
+});
 
 expect.extend(toHaveNoViolations);
 
 // Mock the SectionHeader component to avoid Framer Motion issues
 jest.mock('../shared/SectionHeader', () => {
-  return function MockSectionHeader({ eyebrow, title, subtitle }) {
+  return function MockSectionHeader({ eyebrow, title, subtitle, titleId }) {
     return (
       <div data-testid="section-header">
         <div data-testid="eyebrow">{eyebrow}</div>
-        <h2 data-testid="title">{title}</h2>
+        <h2 id={titleId} data-testid="title">{title}</h2>
         {subtitle && <p data-testid="subtitle">{subtitle}</p>}
       </div>
     );
@@ -69,8 +89,8 @@ describe('ProjectsSection', () => {
   it('displays the project case study', () => {
     render(<ProjectsSection />);
     
-    const projectTitle = '200+ Websites Delivered for Entrepreneurs & Businesses';
-    const projectSummary = 'Designed and developed modern Wix websites with custom branding, optimized layouts, and scalable templates. Streamlined delivery process reduced turnaround time and enabled consistent, premium-quality results across industries.';
+    const projectTitle = 'Example portfolio';
+    const projectSummary = 'A client portfolio showing sample projects.';
     
     expect(screen.getByText(projectTitle)).toBeInTheDocument();
     expect(screen.getByText(projectSummary)).toBeInTheDocument();
@@ -93,7 +113,7 @@ describe('ProjectsSection', () => {
     
     // Check if modal is opened
     expect(screen.getByTestId('project-modal')).toBeInTheDocument();
-    expect(screen.getByTestId('modal-title')).toHaveTextContent(/200\+ Websites/i);
+    expect(screen.getByTestId('modal-title')).toHaveTextContent(/Example portfolio/i);
   });
 
   it('opens modal when clicking View Gallery button', () => {
@@ -125,10 +145,10 @@ describe('ProjectsSection', () => {
     render(<ProjectsSection />);
     
     const websiteLink = screen.getByRole('link', { 
-      name: /Visit 200\+ Websites Delivered for Entrepreneurs & Businesses website/i 
+      name: /Visit Example portfolio website/i
     });
     expect(websiteLink).toBeInTheDocument();
-    expect(websiteLink).toHaveAttribute('href', 'https://goldtech-consulting.com');
+    expect(websiteLink).toHaveAttribute('href', 'https://goldtech-consulting.com/');
     expect(websiteLink).toHaveAttribute('target', '_blank');
     expect(websiteLink).toHaveAttribute('rel', 'noopener noreferrer');
   });
@@ -139,7 +159,7 @@ describe('ProjectsSection', () => {
     const headings = screen.getAllByRole('heading', { level: 3 });
     expect(headings).toHaveLength(1);
     
-    const projectHeading = screen.getByRole('heading', { name: /200\+ Websites Delivered/ });
+    const projectHeading = screen.getByRole('heading', { name: /Example portfolio/ });
     expect(projectHeading).toBeInTheDocument();
     expect(projectHeading.tagName).toBe('H3');
   });
@@ -151,7 +171,7 @@ describe('ProjectsSection', () => {
     expect(section).toHaveClass('py-20', 'bg-white');
     
     // Check project card has proper classes
-    const projectCard = screen.getByText(/200\+ Websites Delivered/).closest('article');
+    const projectCard = screen.getByText(/Example portfolio/).closest('article');
     expect(projectCard).toHaveClass('bg-lightGray/60', 'rounded-xl', 'border', 'border-gray-200');
   });
 

@@ -44,12 +44,13 @@ export function mapSiteConfigToVariantContent(doc) {
       eyebrow: doc.projectsEyebrow ?? '',
       title: doc.projectsTitle ?? '',
       subtitle: doc.projectsSubtitle ?? '',
-      items: (doc.projectItems || []).map((item) => ({
+      items: (Array.isArray(doc.projectItems) ? doc.projectItems : []).filter(Boolean).map((item) => ({
         id: item.id ?? '',
         title: item.title ?? '',
         summary: item.summary ?? '',
+        websiteUrl: item.websiteUrl ?? '',
         isShared: true,
-        screenshots: (item.screenshots || []).map((s) => ({
+        screenshots: (Array.isArray(item.screenshots) ? item.screenshots : []).filter(Boolean).map((s) => ({
           src: s.src ?? '',
           alt: s.alt ?? '',
           websiteUrl: s.websiteUrl ?? ''

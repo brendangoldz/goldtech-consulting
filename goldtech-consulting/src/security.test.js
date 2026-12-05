@@ -1,20 +1,10 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render as rtlRender } from '@testing-library/react';
 import App from './App';
+import { HelmetProvider } from 'react-helmet-async';
 
-// Mock Framer Motion to prevent errors in tests
-jest.mock('framer-motion', () => ({
-  motion: {
-    div: 'div',
-    section: 'section',
-    h1: 'h1',
-    p: 'p',
-    button: 'button',
-    nav: 'nav',
-  },
-  useScroll: () => ({ scrollY: { get: () => 0 } }),
-  useTransform: () => 0,
-}));
+const render = (ui) => rtlRender(<HelmetProvider>{ui}</HelmetProvider>);
+
 
 // Mock all components to prevent errors
 jest.mock('./components/nav/Navigation', () => {

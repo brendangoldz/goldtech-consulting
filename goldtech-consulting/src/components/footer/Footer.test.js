@@ -1,7 +1,15 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render as rtlRender, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Footer from './Footer';
+import { ContentContextProvider } from '../../contexts/ContentContext';
+import { contentConfig } from '../../config/content';
+
+const render = (ui) => rtlRender(ui, {
+  wrapper: ({ children }) => <ContentContextProvider value={{ content: contentConfig, contentReady: true }}>
+    {children}
+  </ContentContextProvider>
+});
 
 expect.extend(toHaveNoViolations);
 
@@ -25,7 +33,7 @@ describe('Footer', () => {
     
     // Check company info section
     expect(screen.getByTestId('logo')).toBeInTheDocument();
-    expect(screen.getByTestId('logo')).toHaveAttribute('data-size', 'default');
+    expect(screen.getByTestId('logo')).toHaveAttribute('data-size', 'large');
     
     // Check quick links section
     expect(screen.getByText('Quick Links')).toBeInTheDocument();

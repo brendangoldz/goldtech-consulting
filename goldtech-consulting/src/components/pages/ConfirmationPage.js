@@ -1,9 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
 import PageLayout from './PageLayout';
 import Seo from '../shared/Seo';
-import Button from '../shared/Button';
+import { ButtonLink } from '../shared/Button';
 
 const ConfirmationPage = ({ variant = 'consulting' }) => {
   const isMarketing = variant === 'marketing';
@@ -12,6 +11,7 @@ const ConfirmationPage = ({ variant = 'consulting' }) => {
   return (
     <PageLayout variant={variant}>
       <Seo
+        noIndex
         title="Thank You | GoldTech"
         description="Thanks for reaching out. Your submission is confirmed, and we will be in touch shortly."
         path="/confirmation"
@@ -35,23 +35,19 @@ const ConfirmationPage = ({ variant = 'consulting' }) => {
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold text-navy mb-4">Thank you!</h1>
           <p className="text-lg text-gray-700 mb-3">
-            We have received your submission and it is in our queue.
+            If you sent us an email, our team will review it and follow up.
           </p>
           <p className="text-base text-gray-600 mb-8">
-            Our team will review your request and follow up shortly. In the meantime, feel free to return home or
+            In the meantime, feel free to return home or
             browse our recent work.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/">
-              <Button variant={isMarketing ? 'secondary' : 'primary'} size="large">
-                Return Home
-              </Button>
-            </Link>
-            <Link to={workLink}>
-              <Button variant="outline" size="large">
-                View Our Work
-              </Button>
-            </Link>
+            <ButtonLink to="/" variant={isMarketing ? 'secondary' : 'primary'} size="large">
+              Return Home
+            </ButtonLink>
+            <ButtonLink to={workLink} variant="outline" size="large">
+              View Our Work
+            </ButtonLink>
           </div>
         </div>
       </section>

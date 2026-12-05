@@ -44,7 +44,6 @@ const SectionHeader = ({
       initial="initial"
       whileInView="animate"
       viewport={{ once: true, amount: 0.3 }}
-      role="banner"
     >
       {eyebrow && (
         <motion.div

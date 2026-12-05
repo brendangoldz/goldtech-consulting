@@ -21,6 +21,7 @@ import {
 } from './mappers';
 
 let contentCache = null;
+let contentRequest = null;
 let servicePagesCache = { consulting: null, marketing: null };
 let blogPostsCache = null;
 
@@ -30,40 +31,38 @@ let blogPostsCache = null;
  */
 export async function loadContent() {
   if (contentCache) return contentCache;
-
-  try {
-    const [configs, consultingServices, marketingServices] = await Promise.all([
-      sanityClient.fetch(SITE_CONFIGS_QUERY),
-      sanityClient.fetch(SERVICES_BY_LANE_QUERY, { lane: 'consulting' }),
-      sanityClient.fetch(SERVICES_BY_LANE_QUERY, { lane: 'marketing' })
-    ]);
-
-    const consultingConfig = configs?.find((c) => c.variant === 'consulting');
-    const marketingConfig = configs?.find((c) => c.variant === 'marketing');
-
-    const consultingContent = mapSiteConfigToVariantContent(consultingConfig);
-    const marketingContent = mapSiteConfigToVariantContent(marketingConfig);
-
-    if (consultingContent) {
-      consultingContent.services.items = (consultingServices || []).map(mapServiceToCard).filter(Boolean);
-    }
-    if (marketingContent) {
-      marketingContent.services.items = (marketingServices || []).map(mapServiceToCard).filter(Boolean);
-    }
-
-    contentCache = {
-      consulting: consultingContent || { hero: {}, about: {}, services: { items: [] }, projects: { items: [] }, footer: {}, contact: {} },
-      marketing: marketingContent || { hero: {}, about: {}, services: { items: [] }, projects: { items: [] }, footer: {}, contact: {} }
-    };
-    return contentCache;
-  } catch (err) {
-    if (process.env.NODE_ENV !== 'test') {
-      console.error('Sanity loadContent failed, using static fallback:', err);
-    }
-    const { contentConfig } = await import('../config/content');
-    contentCache = contentConfig;
-    return contentCache;
+  if (!contentRequest) {
+    contentRequest = fetchContent()
+      .then((content) => {
+        contentCache = content;
+        return content;
+      })
+      .finally(() => { contentRequest = null; });
   }
+  return contentRequest;
+}
+
+async function fetchContent() {
+  const [configs, ...serviceResults] = await Promise.allSettled([
+    sanityClient.fetch(SITE_CONFIGS_QUERY),
+    ...['consulting', 'marketing'].map((lane) => sanityClient.fetch(SERVICES_BY_LANE_QUERY, { lane }))
+  ]);
+  const configList = configs.status === 'fulfilled' && Array.isArray(configs.value) ? configs.value : [];
+  const lanes = ['consulting', 'marketing'];
+  const content = lanes.map((lane) => mapSiteConfigToVariantContent(
+    configList.find((config) => config?.variant === lane)
+  ));
+  const needsFallback = content.some((lane, index) => !lane || serviceResults[index].status === 'rejected');
+  const fallback = needsFallback ? (await import('../config/content')).contentConfig : {};
+  return Object.fromEntries(lanes.map((lane, index) => {
+    const cms = content[index];
+    if (!cms) return [lane, fallback[lane]];
+    const services = serviceResults[index];
+    cms.services.items = services.status === 'fulfilled'
+      ? (Array.isArray(services.value) ? services.value : []).map(mapServiceToCard).filter(Boolean)
+      : fallback[lane].services.items;
+    return [lane, cms];
+  }));
 }
 
 /**
