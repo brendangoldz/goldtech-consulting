@@ -125,5 +125,8 @@
     "moduleNameMapper": {
       "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js"
     }
+  },
+  "overrides": {
+    "websocket-driver": "0.8.3"
   }
 }
